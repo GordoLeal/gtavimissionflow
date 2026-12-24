@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-mode="light"><head><meta charset="utf-8">
 <title>GTA VI mission flow</title>
+<meta name="claude:search" content="Interactive flowchart of the GTA VI story missions, one chart per chapter. Click a box to highlight its connections, zoom and pan, or pick a mission from a dropdown to jump to it. A button switches between day and night mode. Shows calls, texts, wait times and conditions as colored boxes and arrows. Also a mission map, unlock tree or walkthrough graph.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#17181c);--bar:light-dark(#fff1a8,#2b2817);--ink:light-dark(#1a1a1a,#f1f1f3);--soft:light-dark(#5a5a60,#b0b0b8);--rule:light-dark(#d9d9de,#3a3b42);--ctl:light-dark(#fff,#222329);--focus:light-dark(#1e66e5,#7fb0ff);
@@ -90,12 +91,11 @@ let cur=null,sel=null,mode='direct',v={x:0,y:0,s:1};
 const name=n=>n.t.split('|').join(' / ');
 $('defs').innerHTML=[...Array(9).keys()].map(i=>`<marker id="a${i}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--c${i})"/></marker>`).join('');
 const st=document.createElement('style');st.textContent=[...Array(9).keys()].map(i=>`.ed.c${i}{stroke:var(--c${i})}`).join('');document.head.append(st);
-// day / night: follows the viewer's theme until the button is used, then remembers the choice
-const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-const dark=()=>{const m=root.dataset.mode||root.dataset.theme;return m?m==='dark':mq.matches};
+// day / night: starts in day mode, then remembers the choice made with the button
+const root=document.documentElement,dark=()=>root.dataset.mode==='dark';
 const tag=()=>{const d=dark(),b=$('theme');b.title=d?'Day mode':'Night mode';b.setAttribute('aria-label',b.title);$('sun').classList.toggle('off',!d);$('moon').classList.toggle('off',d)};
 $('theme').onclick=()=>{root.dataset.mode=dark()?'light':'dark';try{localStorage.setItem('flow-mode',root.dataset.mode)}catch{}tag()};
-mq.addEventListener('change',tag);new MutationObserver(tag).observe(root,{attributes:true,attributeFilter:['data-theme']});tag();
+tag();
 // chapter tabs, mission dropdown
 D.forEach(c=>{const b=document.createElement('button');b.id='ch'+c.n;b.textContent=c.n;b.setAttribute('aria-label','Chapter '+c.n);b.onclick=()=>{open(c.n);fit();push()};$('tabs').append(b)});
 const ONE=new Set(['SINFRONTERA NATIONAL BANK|SECURITY EXPERT','AMBULANCE CHASER|BUT WITH COPS']);
