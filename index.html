@@ -33,14 +33,14 @@ h1{font-size:20px;font-weight:800;line-height:1.1;margin:0}
 #hits button:hover,#hits button:focus{background:var(--bar)}
 #hits small,#info small{color:var(--soft);font-size:13px}
 #hits p{margin:8px;font-size:14px}
-#theme{margin-left:auto;white-space:nowrap;font-size:14px;font-weight:600}
+#theme{margin-left:auto;width:44px;padding:0;display:grid;place-items:center}#theme .off{display:none}
 </style>
 <header>
 <h1>GTA VI mission flow</h1>
 <div id="tabs" role="group" aria-label="Chapter"><span>Chapter</span></div>
 <select id="jump" aria-label="Go to mission"><option value="">Go to mission…</option></select>
 <div id="find"><input id="q" type="search" placeholder="Find any box, zone or ID" aria-label="Find any box, zone code or node ID" autocomplete="off"><ul id="hits" hidden></ul></div>
-<button id="theme" type="button">Day mode</button>
+<button id="theme" type="button" aria-label="Day mode"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g id="sun"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></g><path id="moon" d="M20.500 14.500A8.700 8.700 0 0 1 9.500 3.500a8.700 8.700 0 1 0 11 11z" fill="currentColor"/></svg></button>
 </header>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
@@ -95,7 +95,7 @@ const st=document.createElement('style');st.textContent=[...Array(9).keys()].map
 // day / night: follows the viewer's theme until the button is used, then remembers the choice
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>{const m=root.dataset.mode||root.dataset.theme;return m?m==='dark':mq.matches};
-const tag=()=>{$('theme').textContent=dark()?'Day mode':'Night mode'};
+const tag=()=>{const d=dark(),b=$('theme');b.title=d?'Day mode':'Night mode';b.setAttribute('aria-label',b.title);$('sun').classList.toggle('off',!d);$('moon').classList.toggle('off',d)};
 $('theme').onclick=()=>{root.dataset.mode=dark()?'light':'dark';try{localStorage.setItem('flow-mode',root.dataset.mode)}catch{}tag()};
 mq.addEventListener('change',tag);new MutationObserver(tag).observe(root,{attributes:true,attributeFilter:['data-theme']});tag();
 // chapter tabs, mission dropdown
